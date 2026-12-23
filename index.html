@@ -7,6 +7,7 @@
   <meta name="description"
     content="Explore Mike Maziko Tilingamawa’s backend, database and systems projects in Lilongwe, Malawi.">
   <title>Mike Maziko Tilingamawa | IT Portfolio</title>
+  <script>document.documentElement.classList.add('js')</script>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link
@@ -22,11 +23,13 @@
       --green: #1E7A46;
       --red: #C8372D;
       --on-green: #fff;
+      --lime: #B8F32F;
+      --on-lime: #14231C;
       --display: "Bricolage Grotesque", "Trebuchet MS", sans-serif;
       --body: "Source Sans 3", Segoe UI, Arial, sans-serif;
       box-sizing: border-box;
       padding-top: env(safe-area-inset-top, 0px);
-      padding-bottom: env(safe-area-inset-bottom, 0px);
+      padding-bottom: env(safe-area-inset-bottom, 0px)
     }
 
     @media (prefers-color-scheme:dark) {
@@ -38,12 +41,13 @@
         --panel: #162520;
         --green: #4CC17E;
         --red: #F0766C;
-        --on-green: #0F1A14
+        --on-green: #0F1A14;
+        --lime: #C6FF3D
       }
     }
 
     html {
-      scroll-padding-top: env(safe-area-inset-top, 0px);
+      scroll-padding-top: calc(env(safe-area-inset-top, 0px) + 5.5rem);
       scroll-behavior: smooth
     }
 
@@ -79,7 +83,7 @@
       display: flex;
       justify-content: space-between;
       align-items: center;
-      padding: 1.25rem 0
+      padding: .75rem 0
     }
 
     nav a {
@@ -192,12 +196,6 @@
       font-weight: 600
     }
 
-    .projects {
-      display: grid;
-      gap: 1.25rem;
-      grid-template-columns: repeat(auto-fit, minmax(16rem, 1fr))
-    }
-
     .project {
       background: var(--panel);
       padding: 1.4rem;
@@ -211,12 +209,6 @@
     .project p {
       margin: 0 0 .8rem;
       color: var(--muted)
-    }
-
-    .tags {
-      font-size: .95rem;
-      font-weight: 600;
-      margin-bottom: .8rem
     }
 
     .links a {
@@ -368,10 +360,6 @@
       color: var(--ink)
     }
 
-    .project:last-child {
-      grid-column: 1/-1
-    }
-
     .project p {
       max-width: 62ch
     }
@@ -398,16 +386,320 @@
         padding: .7rem .9rem
       }
     }
+
+    /* Sticky header, progress bar, active nav */
+    header.top {
+      position: sticky;
+      top: env(safe-area-inset-top, 0px);
+      z-index: 10;
+      background: var(--bg);
+      border-bottom: 1px solid var(--line)
+    }
+
+    body::before {
+      content: "";
+      position: fixed;
+      inset: 0 0 auto;
+      height: env(safe-area-inset-top, 0px);
+      background: var(--bg);
+      z-index: 11
+    }
+
+    #bar {
+      position: fixed;
+      top: env(safe-area-inset-top, 0px);
+      left: 0;
+      right: 0;
+      height: 3px;
+      background: var(--green);
+      transform: scaleX(0);
+      transform-origin: 0 50%;
+      z-index: 12
+    }
+
+    nav a[aria-current] {
+      color: var(--green);
+      text-decoration: underline;
+      text-decoration-thickness: 2px;
+      text-underline-offset: .35em
+    }
+
+    /* Project filters and skill links */
+    .filters {
+      display: flex;
+      flex-wrap: wrap;
+      gap: .5rem;
+      margin: 0 0 1rem
+    }
+
+    .chip,
+    .clear {
+      font: 600 1rem var(--body);
+      cursor: pointer;
+      color: var(--ink)
+    }
+
+    .chip {
+      background: none;
+      border: 1px solid var(--line);
+      border-radius: 2rem;
+      padding: .35rem .9rem
+    }
+
+    .chip:hover {
+      border-color: var(--green)
+    }
+
+    .chip[aria-pressed="true"],
+    .skills button[aria-pressed="true"] {
+      background: var(--green);
+      border-color: var(--green);
+      color: var(--on-green)
+    }
+
+    #status {
+      min-height: 1.6rem;
+      color: var(--muted);
+      margin: 0 0 1rem
+    }
+
+    .clear {
+      background: none;
+      border: 0;
+      padding: 0;
+      color: var(--green);
+      text-decoration: underline;
+      text-underline-offset: .2em
+    }
+
+    .hint {
+      color: var(--muted);
+      margin: 0 0 1.25rem
+    }
+
+    .skills li.link {
+      padding: 0;
+      background: none
+    }
+
+    .skills button {
+      font: inherit;
+      color: inherit;
+      background: var(--panel);
+      border: 2px solid var(--green);
+      border-radius: .4rem;
+      padding: .2rem .7rem;
+      cursor: pointer
+    }
+
+    .skills button:hover {
+      border-color: var(--ink)
+    }
+
+    .project[hidden] {
+      display: none
+    }
+
+    .project.wide {
+      grid-column: 1/-1
+    }
+
+    html:not(.js) .project:last-child {
+      grid-column: 1/-1
+    }
+
+    @keyframes pop {
+      from {
+        opacity: 0;
+        transform: translateY(8px)
+      }
+    }
+
+    .project.pop {
+      animation: pop .3s ease
+    }
+
+    /* Scroll reveal (only when JavaScript runs) */
+    html.js .reveal {
+      opacity: 0;
+      transform: translateY(12px);
+      transition: opacity .5s ease, transform .5s ease
+    }
+
+    html.js .reveal.in {
+      opacity: 1;
+      transform: none
+    }
+
+    @media (prefers-reduced-motion:reduce) {
+      html.js .reveal {
+        opacity: 1;
+        transform: none;
+        transition: none
+      }
+
+      .project.pop {
+        animation: none
+      }
+    }
+
+    /* Electric lime accent */
+    .photo::before {
+      background: var(--lime)
+    }
+
+    #bar {
+      background: linear-gradient(90deg, var(--green), var(--lime))
+    }
+
+    nav a {
+      padding: .05rem .55rem;
+      border-radius: .3rem
+    }
+
+    nav a[aria-current] {
+      background: var(--lime);
+      color: var(--on-lime);
+      text-decoration: none
+    }
+
+    .chip[aria-pressed="true"],
+    .skills button[aria-pressed="true"] {
+      background: var(--lime);
+      border-color: var(--green);
+      color: var(--on-lime)
+    }
+
+    .btn:hover,
+    .skills button:hover {
+      background: var(--lime);
+      color: var(--on-lime);
+      border-color: var(--green)
+    }
+
+    /* Moving shapes behind the hero */
+    .hero {
+      position: relative;
+      isolation: isolate
+    }
+
+    .shapes {
+      position: absolute;
+      inset: 0;
+      z-index: -1;
+      overflow: hidden;
+      pointer-events: none
+    }
+
+    .shapes i {
+      position: absolute;
+      display: block
+    }
+
+    .shapes i:nth-child(1) {
+      width: 9rem;
+      height: 9rem;
+      border-radius: 50%;
+      background: var(--lime);
+      top: 1.5rem;
+      right: 22%;
+      animation: drift 9s ease-in-out infinite alternate
+    }
+
+    .shapes i:nth-child(2) {
+      width: 6rem;
+      height: 6rem;
+      border: 3px solid var(--green);
+      border-radius: 50%;
+      bottom: 1rem;
+      left: 38%;
+      animation: spin 18s linear infinite
+    }
+
+    .shapes i:nth-child(3) {
+      width: 2.2rem;
+      height: 2.2rem;
+      border-radius: .4rem;
+      background: var(--red);
+      top: 42%;
+      left: 46%;
+      animation: drift 7s ease-in-out infinite alternate-reverse
+    }
+
+    @keyframes drift {
+      to {
+        transform: translate(1.5rem, 2rem) rotate(25deg)
+      }
+    }
+
+    @keyframes spin {
+      to {
+        transform: rotate(360deg)
+      }
+    }
+
+    @media (prefers-color-scheme:dark) {
+      .shapes i:nth-child(1) {
+        opacity: .25
+      }
+    }
+
+    @media (prefers-reduced-motion:reduce) {
+      .shapes i {
+        animation: none
+      }
+    }
+
+    /* Hover effects */
+    @media (hover:hover) and (prefers-reduced-motion:no-preference) {
+
+      .btn,
+      .skills button {
+        transition: transform .15s ease, background .15s, color .15s
+      }
+
+      .btn:hover,
+      .skills button:hover {
+        transform: translateY(-2px)
+      }
+
+      html.js .project.in {
+        transition: opacity .5s ease, transform .25s ease, box-shadow .25s ease
+      }
+
+      html.js .project.in:hover {
+        transform: translateY(-5px);
+        border-left-color: var(--lime);
+        box-shadow: 0 5px 0 var(--lime)
+      }
+
+      .photo::before {
+        transition: inset .3s ease
+      }
+
+      .photo:hover::before {
+        inset: 1.5rem -1.5rem -1.5rem 1.5rem
+      }
+
+      .photo img {
+        transition: transform .3s ease
+      }
+
+      .photo:hover img {
+        transform: translate(-5px, -5px)
+      }
+    }
   </style>
 </head>
 
 <body>
+  <div id="bar" aria-hidden="true"></div>
   <div class="wrap">
     <header class="top">
       <strong style="font-family:var(--display)">Maziko</strong>
       <nav aria-label="Main">
-        <a href="#about">About</a>
         <a href="#work">Projects</a>
+        <a href="#about">About</a>
         <a href="#skills">Skills</a>
         <a href="#experience">Experience</a>
         <a href="#contact">Contact</a>
@@ -415,26 +707,31 @@
     </header>
     <main>
       <div class="hero">
+        <div class="shapes" aria-hidden="true"><i></i><i></i><i></i></div>
         <div>
           <h1>Mike Maziko<br>Tilingamawa</h1>
           <p>I’m a final-year IT student at MUBAS interested in backend development. I build web apps, design databases
             and work with Windows and Linux servers.</p>
           <a class="btn" href="#work">See my projects</a>
-          <a class="btn alt" download="Maziko-CV.pdf"
-            href="doc/Mike Maziko Tilingamawa CV.pdf">CV ↓</a>
+          <a class="btn alt" download="Maziko-CV.pdf" href="doc/Mike Maziko Tilingamawa CV.pdf">CV ↓</a>
         </div>
         <div class="photo">
-          <img alt="Portrait of Maziko" 
-          width="640" 
-          height="800"
-          src="images/maziko.jpg">
+          <img alt="Portrait of Maziko" width="640" height="800" src="images/maziko.jpg">
         </div>
       </div>
 
       <section id="work">
         <h2>Selected projects</h2>
+        <div class="filters" role="group" aria-label="Filter projects">
+          <button class="chip" data-f="" aria-pressed="true">All</button>
+          <button class="chip" data-f="web" aria-pressed="false">Web</button>
+          <button class="chip" data-f="database" aria-pressed="false">Databases</button>
+          <button class="chip" data-f="systems" aria-pressed="false">Systems</button>
+          <button class="chip" data-f="hardware" aria-pressed="false">Hardware and telecom</button>
+        </div>
+        <p id="status" aria-live="polite"></p>
         <div class="projects">
-          <article class="project">
+          <article class="project" data-cat="web database" data-tech="nodejs ejs mysql javascript html css git github">
             <div class="eyebrow">01 / Database application</div>
             <h3>Tripartite voting simulation</h3>
             <p>I built a voting simulation with separate routes for registration, candidates and voting. A MySQL query
@@ -443,7 +740,7 @@
             <a class="source" href="https://github.com/MAZIKO-hub/Electral_app"
               aria-label="View Tripartite voting simulation on GitHub">View code on GitHub ↗</a>
           </article>
-          <article class="project">
+          <article class="project" data-cat="web" data-tech="nodejs ejs javascript html css git github">
             <div class="eyebrow">02 / Web development</div>
             <h3>Product record management</h3>
             <p>I built a form for adding products. The Express server saves each new record in a JSON file so the
@@ -452,30 +749,27 @@
             <a class="source" href="https://github.com/MAZIKO-hub/product_management_app"
               aria-label="View Product record management on GitHub">View code on GitHub ↗</a>
           </article>
-          <article class="project">
+          <article class="project" data-cat="hardware web" data-tech="arduino nodejs javascript">
             <div class="eyebrow">03 / Embedded systems</div>
             <h3>Smart water tank</h3>
             <p>An Arduino sketch sends water depth and fill percentage to an Express server. The server checks that both
               readings are numbers before storing them in memory.</p>
             <div class="tags">Arduino · Node.js · Express</div>
-
           </article>
-          <article class="project">
+          <article class="project" data-cat="hardware" data-tech="matlab">
             <div class="eyebrow">04 / Telecommunications</div>
             <h3>Gaming café network simulation</h3>
             <p>I modelled a gaming café chain with three locations for my telecommunications course.</p>
             <div class="tags">MATLAB R2024b</div>
-
           </article>
-          <article class="project">
-                  <div class="eyebrow">05 / Systems administration</div>
-                  <h3>Ubuntu Server network services lab</h3>
-                  <p>I built and configured an Ubuntu Server virtual machine that provides web hosting, DHCP,
-                    email, a filtering proxy and DNS to a Windows client on an isolated network. I set it up in
-                    VirtualBox, tested every service from the client, and documented the whole build in a lab
-                    report. It also hosts a copy of this portfolio through an Apache virtual host.</p>
-                  <div class="tags">Ubuntu Server · Apache · DHCP · Sendmail · Squid · BIND9</div>
-
+          <article class="project" data-cat="systems" data-tech="ubuntu apache dhcp dns sendmail squid">
+            <div class="eyebrow">05 / Systems administration</div>
+            <h3>Ubuntu Server network services lab</h3>
+            <p>I built and configured an Ubuntu Server virtual machine that provides web hosting, DHCP,
+              email, a filtering proxy and DNS to a Windows client on an isolated network. I set it up in
+              VirtualBox, tested every service from the client, and documented the whole build in a lab
+              report. It also hosts a copy of this portfolio through an Apache virtual host.</p>
+            <div class="tags">Ubuntu Server · Apache · DHCP · Sendmail · Squid · BIND9</div>
           </article>
         </div>
       </section>
@@ -501,15 +795,17 @@
 
       <section id="skills">
         <h2>Technical skills</h2>
+        <p class="hint">Skills with a green outline are clickable. Tap one to see the projects that use it.</p>
         <div class="columns">
           <article>
             <h3>Web and mobile development</h3>
             <ul class="skills">
-              <li>HTML</li>
-              <li>CSS</li>
-              <li>JavaScript</li>
-              <li>Node.js</li>
-              <li>EJS</li>
+              <li class="link"><button class="skill" data-skill="html" aria-pressed="false">HTML</button></li>
+              <li class="link"><button class="skill" data-skill="css" aria-pressed="false">CSS</button></li>
+              <li class="link"><button class="skill" data-skill="javascript" aria-pressed="false">JavaScript</button>
+              </li>
+              <li class="link"><button class="skill" data-skill="nodejs" aria-pressed="false">Node.js</button></li>
+              <li class="link"><button class="skill" data-skill="ejs" aria-pressed="false">EJS</button></li>
               <li>Python</li>
               <li>Flask</li>
               <li>Dart</li>
@@ -520,7 +816,7 @@
             <h3>Databases and data analysis</h3>
             <p>I design database models, write SQL queries and use Python for data analysis.</p>
             <ul class="skills">
-              <li>MySQL</li>
+              <li class="link"><button class="skill" data-skill="mysql" aria-pressed="false">MySQL</button></li>
               <li>ER/EER modelling</li>
               <li>Jupyter Notebook</li>
             </ul>
@@ -530,6 +826,13 @@
             <p>I set up virtual machines, manage users on Windows and Ubuntu servers and troubleshoot basic computer
               issues.</p>
             <ul class="skills">
+              <li class="link"><button class="skill" data-skill="ubuntu" aria-pressed="false">Ubuntu Server</button>
+              </li>
+              <li class="link"><button class="skill" data-skill="apache" aria-pressed="false">Apache</button></li>
+              <li class="link"><button class="skill" data-skill="dhcp" aria-pressed="false">DHCP</button></li>
+              <li class="link"><button class="skill" data-skill="dns" aria-pressed="false">DNS (BIND9)</button></li>
+              <li class="link"><button class="skill" data-skill="sendmail" aria-pressed="false">Sendmail</button></li>
+              <li class="link"><button class="skill" data-skill="squid" aria-pressed="false">Squid proxy</button></li>
               <li>Active Directory</li>
               <li>Switching and routing</li>
               <li>Security fundamentals</li>
@@ -541,10 +844,10 @@
               telecommunications modelling.</p>
             <ul class="skills">
               <li>8051</li>
-              <li>Arduino</li>
-              <li>MATLAB</li>
-              <li>Git</li>
-              <li>GitHub</li>
+              <li class="link"><button class="skill" data-skill="arduino" aria-pressed="false">Arduino</button></li>
+              <li class="link"><button class="skill" data-skill="matlab" aria-pressed="false">MATLAB</button></li>
+              <li class="link"><button class="skill" data-skill="git" aria-pressed="false">Git</button></li>
+              <li class="link"><button class="skill" data-skill="github" aria-pressed="false">GitHub</button></li>
             </ul>
           </article>
         </div>
@@ -577,6 +880,79 @@
     </main>
     <footer>© 2026 Mike Maziko Tilingamawa</footer>
   </div>
+
+  <script>
+      (function () {
+        var d = document, $ = function (s) { return d.querySelector(s) }, $$ = function (s) { return Array.prototype.slice.call(d.querySelectorAll(s)) };
+        var cards = $$('.project'), chips = $$('.chip'), skills = $$('button.skill'), status = $('#status'), links = $$('nav a');
+
+        /* Filter projects by category chip or by skill */
+        function show(kind, val, label) {
+          var key = kind === 'skill' ? 'tech' : 'cat';
+          cards.forEach(function (c) {
+            var ok = !val || (c.dataset[key] || '').split(' ').indexOf(val) > -1;
+            c.hidden = !ok;
+            c.classList.remove('wide', 'pop');
+            if (ok) c.classList.add('in', 'pop');
+          });
+          var vis = cards.filter(function (c) { return !c.hidden });
+          if (vis.length % 2) vis[vis.length - 1].classList.add('wide');
+          chips.forEach(function (b) { b.setAttribute('aria-pressed', String(kind === 'cat' && b.dataset.f === val)) });
+          skills.forEach(function (b) { b.setAttribute('aria-pressed', String(kind === 'skill' && b.dataset.skill === val)) });
+          status.textContent = '';
+          if (val) {
+            status.textContent = 'Showing ' + vis.length + ' of ' + cards.length + ' projects' + (kind === 'skill' ? ' that use ' + label + '. ' : '. ');
+            var b = d.createElement('button');
+            b.className = 'clear'; b.textContent = 'Show all';
+            b.onclick = function () { show('cat', '') };
+            status.appendChild(b);
+          }
+        }
+        chips.forEach(function (b) { b.onclick = function () { show('cat', b.dataset.f) } });
+        skills.forEach(function (b) {
+          b.onclick = function () {
+            if (b.getAttribute('aria-pressed') === 'true') return show('cat', '');
+            show('skill', b.dataset.skill, b.textContent);
+            $('#work').scrollIntoView();
+          };
+        });
+        show('cat', '');
+
+        /* Scroll reveal */
+        var io = 'IntersectionObserver' in window ? new IntersectionObserver(function (es) {
+          es.forEach(function (e) { if (e.isIntersecting) { var el = e.target; el.classList.add('in'); io.unobserve(el); setTimeout(function () { el.style.transitionDelay = '' }, 900) } });
+        }, { threshold: .12 }) : null;
+        $$('.project, .columns article, .about > div').forEach(function (el) {
+          el.classList.add('reveal');
+          if (!io) return el.classList.add('in');
+          el.style.transitionDelay = Math.min([].indexOf.call(el.parentNode.children, el), 4) * 70 + 'ms';
+          io.observe(el);
+        });
+
+        /* Active nav link and scroll progress */
+        if ('IntersectionObserver' in window) {
+          var so = new IntersectionObserver(function (es) {
+            es.forEach(function (e) {
+              if (!e.isIntersecting) return;
+              links.forEach(function (a) {
+                if (a.hash === '#' + e.target.id) a.setAttribute('aria-current', 'true'); else a.removeAttribute('aria-current');
+              });
+            });
+          }, { rootMargin: '-35% 0px -60% 0px' });
+          $$('main section').forEach(function (s) { so.observe(s) });
+        }
+        var bar = $('#bar'), t = 0;
+        addEventListener('scroll', function () {
+          if (t) return;
+          t = requestAnimationFrame(function () {
+            t = 0;
+            var h = d.documentElement.scrollHeight - innerHeight;
+            bar.style.transform = 'scaleX(' + (h > 0 ? scrollY / h : 0) + ')';
+            if (scrollY < 300) links.forEach(function (a) { a.removeAttribute('aria-current') });
+          });
+        }, { passive: true });
+      })();
+  </script>
 </body>
 
 </html>
